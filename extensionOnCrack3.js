@@ -1,13 +1,13 @@
 (function (Scratch) {
   "use strict";
 
-  // ---------- Einstellungen ----------
+
   const ROS_URL = "ws://127.0.0.1:9090";
-  const RECONNECT_MS = 2000;               // neuer Verbindungsversuch alle 2 s
+  const RECONNECT_MS = 2000;//neuer Verbindungsversuch alle 2 s
   const COMMAND_TOPIC = "/robot/command";
   const STATUS_TOPIC = "/morobot/status";
 
-  // ---------- WebSocket mit automatischem Neuverbinden ----------
+
   class ROSSocket {
     constructor(url, onOpen, onMessage) {
       this.url = url;
@@ -80,7 +80,7 @@
     }
   }
 
-  // ---------- ROS-Nachrichten ----------
+  //Nachrichten Ros
   class ROSComms {
     constructor(url) {
       this.status = "nicht verbunden";
@@ -96,7 +96,6 @@
     }
 
     onConnected() {
-      // Nach jedem (Neu-)Verbinden wieder abonnieren
       this.socket.send({
         op: "subscribe",
         topic: STATUS_TOPIC,
@@ -114,7 +113,6 @@
       return this.socket.isConnected();
     }
 
-    // axis: "1" und "2" = Drehgelenke (Grad), "3" = Linearachse (mm)
     sendCommand(payload) {
       const ok = this.socket.send({
         op: "publish",
@@ -127,18 +125,18 @@
       }
     }
 
-    // relativ: um value weiter
+    
+
     moveAxis(axis, value) {
       this.sendCommand({ command: "move_axis", axis: axis, distance: value });
     }
 
-    // absolut: auf value setzen
     setAxis(axis, value) {
       this.sendCommand({ command: "set_axis", axis: axis, value: value });
     }
   }
 
-  // ---------- Scratch-Extension ----------
+
   class RobotExtension {
     constructor(ros) {
       this.ros = ros;
@@ -241,7 +239,7 @@
     }
   }
 
-  // Erst registrieren, dann verbinden: Die Bloecke erscheinen auch ohne ROS.
+
   const ros = new ROSComms(ROS_URL);
   Scratch.extensions.register(new RobotExtension(ros));
   ros.start();
