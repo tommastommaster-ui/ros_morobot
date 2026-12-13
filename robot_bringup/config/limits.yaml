@@ -1,0 +1,9 @@
+control_node:
+  ros__parameters:
+    joint1_min_deg: -90.0
+    joint1_max_deg: 90.0
+    joint2_min_deg: -90.0
+    joint2_max_deg: 90.0
+    joint3_mm_min: 0.0
+    joint3_mm_max: 50.0
+    

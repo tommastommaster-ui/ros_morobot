@@ -1,0 +1,4 @@
+robot_bridge:
+  ros__parameters:
+    port: "socket://192.168.178.28:5000" #port ändern auf eigenen
+    baudrate: 115200
