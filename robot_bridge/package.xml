@@ -1,5 +1,11 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<exec_depend>rclpy</exec_depend>
+<exec_depend>std_msgs</exec_depend>
+<exec_depend>sensor_msgs</exec_depend>
+<exec_depend>robot_messages</exec_depend>
+<exec_depend>python3-serial</exec_depend>
+
 <package format="3">
   <name>robot_bridge</name>
   <version>0.0.0</version>
